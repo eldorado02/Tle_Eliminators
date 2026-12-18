@@ -6,7 +6,7 @@
 /*   By: arafaram <arafaram@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 12:44:33 by arafaram          #+#    #+#             */
-/*   Updated: 2026/12/11 13:19:28 by arafaram         ###   ########.fr       */
+/*   Updated: 2026/12/11 13:58:17 by arafaram         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,11 +82,22 @@ bool    verif_map_good(map<char, int> & my_map)
 void    eliminate_all_exccessed_pair(int & k, map<char, int> & my_map)
 {
     map<char, int>::iterator    it;
+    int                         temp;
 
     it = my_map.begin();
-    for (; it != my_map.end(); ++it)
+    for (; it != my_map.end() && k > 0; ++it)
     {
-        
+        if (it->second >= k)
+        {
+            it->second -= k;
+            k = 0;
+        }
+        else
+        {
+            temp = it->second % k;
+            it->second -= temp;
+            k -= temp;
+        }
     }
 }
 

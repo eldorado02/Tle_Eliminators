@@ -6,7 +6,7 @@
 /*   By: arafaram <arafaram@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 10:24:16 by arafaram          #+#    #+#             */
-/*   Updated: 2026/12/11 10:50:14 by arafaram         ###   ########.fr       */
+/*   Updated: 2026/12/11 12:34:52 by arafaram         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,14 @@ vector<Point> create_increment(Point & chess)
 {
 	vector<Point>	p;
 
+	if (chess.getX() == chess.getY())
+	{
+		p.push_back(Point(chess.getX(), chess.getY()));
+		p.push_back(Point(chess.getX(), -chess.getY()));
+		p.push_back(Point(-chess.getX(), chess.getY()));
+		p.push_back(Point(-chess.getX(), -chess.getY()));
+		return (p);
+	}
 	p.push_back(Point(chess.getX(), chess.getY()));
 	p.push_back(Point(chess.getX(), -chess.getY()));
 	p.push_back(Point(-chess.getX(), chess.getY()));
